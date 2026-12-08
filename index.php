@@ -204,6 +204,20 @@ ini_set('display_errors', 1);
         };
     </script>
 
+    <?php
+    $bogotaTz = new DateTimeZone('America/Bogota');
+    $hoyBogota = new DateTimeImmutable('today', $bogotaTz);
+    $promocionesPorFecha = [
+        ['desde' => '2026-12-07', 'hasta' => '2026-12-08', 'img' => 'img/modal/modal_dia_velitas_2026.png', 'alt' => 'Día de las Velitas CENDI'],
+        ['desde' => '2026-12-24', 'hasta' => '2026-12-25', 'img' => 'img/modal/modal_navidad_2026.png', 'alt' => 'Feliz Navidad CENDI'],
+        ['desde' => '2026-12-31', 'hasta' => '2027-01-01', 'img' => 'img/modal/modal_ny_2026.png', 'alt' => 'Feliz Año Nuevo CENDI'],
+    ];
+    $promosActivas = array_filter($promocionesPorFecha, function ($promo) use ($hoyBogota, $bogotaTz) {
+        return $hoyBogota >= new DateTimeImmutable($promo['desde'], $bogotaTz)
+            && $hoyBogota <= new DateTimeImmutable($promo['hasta'], $bogotaTz);
+    });
+    ?>
+
     <!-- Script de SweetAlert2 -->
     <script>
         (function() {
@@ -241,11 +255,18 @@ ini_set('display_errors', 1);
                                 <div class="promo-carousel-container" style="position: relative; max-width: 100%; margin-bottom: 12px; overflow: hidden; border-radius: 8px;">
                                     <div class="promo-carousel-slides" style="display: flex; transition: transform 0.4s ease-in-out;">
                                         
+                                        <?php foreach ($promosActivas as $promo): ?>
+                                        <!-- <?php echo htmlspecialchars($promo['alt']); ?> -->
+                                        <div class="promo-carousel-slide" style="min-width: 100%; box-sizing: border-box;">
+                                                <img src="<?php echo htmlspecialchars($promo['img']); ?>" alt="<?php echo htmlspecialchars($promo['alt']); ?>" style="max-width:100%;height:auto;border-radius:8px;display:block;margin:0 auto;" />
+                                        </div>
+                                        <?php endforeach; ?>
+                                        
                                         <!-- Imagen cumpleaños -->
                                         <div class="promo-carousel-slide" style="min-width: 100%; box-sizing: border-box;">
                                                 <img src="img/modal/38_1-1.png" alt="Promoción CENDI" style="max-width:100%;height:auto;border-radius:8px;display:block;margin:0 auto;" />
-                                        </div>                                       
-                                    
+                                        </div>
+                                        
                                         <!-- Imagen 1 
                                         <div class="promo-carousel-slide" style="min-width: 100%; box-sizing: border-box;">
                                                 <img src="img/modal/modal_halloween.png" alt="Promoción CENDI" style="max-width:100%;height:auto;border-radius:8px;display:block;margin:0 auto;" />
